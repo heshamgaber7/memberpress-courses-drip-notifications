@@ -9,8 +9,8 @@ Requires at least: 6.5
 Requires PHP: 7.4
 Requires Plugins: memberpress, memberpress-courses
 Author: Hesham Gaber
-License: MIT
-License URI: https://opensource.org/licenses/MIT
+License: GPLv3
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: memberpress-courses-drip-notifications
 */
 

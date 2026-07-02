@@ -38,3 +38,7 @@ In addition to the standard Courses/Lesson tags (`{$course_name}`, `{$course_url
 - Audience is users who have **started** the course (`mpcs_course_started_{course_id}` user meta), which is the natural drip audience.
 - Delivery uses the existing Courses email pipeline, so background email jobs and from-name/from-email settings apply.
 - Admins (and any role/user covered by the `mpcs_dripping_*` bypass filters) are not emailed.
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).

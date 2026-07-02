@@ -18,12 +18,12 @@ The core problem it solves: MemberPress Courses evaluates content dripping only 
 ## Architecture
 
 - `memberpress-courses-drip-notifications.php` - Plugin header, `ABSPATH` guard, constants, PSR-style autoloader for the `memberpress\courses\drip_notifications` namespace, dependency check, and activation/deactivation hooks.
-- `app/Plugin.php` - Singleton controller. Registers the email (`mpcs_register_addon_emails`), the custom cron schedule (`cron_schedules`), the scan callback (`mpcs_drip_notifications_scan`), and admin merge-tag vars. Handles activation (ledger table, baseline timestamp, schedule) and deactivation (clear schedule).
+- `app/Plugin.php` - Singleton controller. Registers the email (`mpcs_register_addon_emails`), the custom cron schedule (`cron_schedules`), the scan callback (`mpcs_drip_notifications_scan`), and admin merge-tag vars. Handles activation (baseline timestamp, schedule) and deactivation (clear schedule). Dedupe is user-meta based, so there is no table to create.
 - `app/emails/UserContentDrippedEmail.php` - Extends `\memberpress\courses\lib\BaseEmail`, so it gains a full admin UI (enable toggle, subject/body editor, test send) and DB-backed storage automatically. Enabled by default.
 - `app/views/emails/user_content_dripped_email.php` - Default HTML body template using merge tags.
 - `app/DripDateCalculator.php` - Reuses `Drip\BaseDateFactory`, `ItemInfoProviderFactory`, and `Drip::calculate_available_date()` to compute the exact unlock datetime (core's `get_content_available_date()` returns `false` once an item is available, so it cannot report the date after the fact).
-- `app/DripScanner.php` - The cron scan: dripping courses -> started users -> curriculum items -> compute date -> baseline/dedupe/bypass gates -> send via `EmailManager`.
-- `app/Ledger.php` - Dedupe store. Custom table `{prefix}mpcs_drip_notifications` with a unique `(user_id, content_id)` key so no learner is emailed twice for the same item.
+- `app/DripScanner.php` - The cron scan: dripping courses -> started users -> curriculum items -> compute date -> baseline/dedupe/bypass gates -> send via `EmailManager`. Merge-tag values built in `drip_params()` are escaped (`esc_html`/`esc_url`) because the Courses email pipeline substitutes tags without escaping.
+- `app/Ledger.php` - Dedupe store backed by **user meta** (no custom table): `mpcs_drip_notified_{content_id}` per item, and `mpcs_drip_notified_section_{section_id}` for the optional per-section mode. This mirrors how Courses already tracks per-lesson state and is cleaned up automatically when a user is deleted.
 
 ## Key integration points (MemberPress Courses)
 
@@ -35,11 +35,11 @@ The core problem it solves: MemberPress Courses evaluates content dripping only 
 
 ## Merge tags added by this plugin
 
-`{$drip_item_type}`, `{$drip_item_name}`, `{$drip_item_url}`, `{$section_name}`, `{$drip_available_date}`, `{$quiz_name}`, `{$quiz_url}` (in addition to the standard Courses/Lesson tags).
+`{$drip_item_type}`, `{$drip_item_name}`, `{$drip_item_url}`, `{$drip_available_date}` (in addition to the standard Courses/Lesson tags such as `{$course_name}`, `{$lesson_name}`, `{$user_full_name}`).
 
 ## Filters
 
-- `mpcs_drip_notifications_interval` (int seconds) - scan frequency, default `HOUR_IN_SECONDS`.
+- `mpcs_drip_notifications_interval` (int seconds) - scan frequency, default `DAY_IN_SECONDS`.
 - `mpcs_drip_notify_per_section` (bool, `$course`) - one email per section instead of per item.
 - `mpcs_drip_should_notify` (bool, `$user`, `$content_id`, `$course`) - final send gate.
 
@@ -58,4 +58,4 @@ The core problem it solves: MemberPress Courses evaluates content dripping only 
 
 ## License
 
-MIT. See `LICENSE`.
+GPL-3.0. See `LICENSE`.
