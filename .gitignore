@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Logs
+*.log
+
+# Dependencies / build (not used by this plugin, but safe to keep)
+node_modules/
+vendor/

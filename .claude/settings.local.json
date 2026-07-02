@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/wamp64/www/wordpress3/wp-content/plugins/memberpress-courses/**)",
+      "Bash(grep -n '->id\\\\|->title\\\\|protected $attrs\\\\|public $' app/models/Section.php)",
+      "Bash(cd \"C:/wamp64/www/wordpress3/wp-content/plugins\" && echo \"===courses test setup===\"; ls memberpress-courses/ | grep -iE \"phpunit|composer|tests\"; echo \"---\"; find memberpress-courses -maxdepth 2 -iname \"phpunit*.xml*\" -o -maxdepth 2 -iname \"composer.json\" 2>/dev/null | grep -v vendor | head; echo \"===any tests dir?===\"; find memberpress-courses -maxdepth 2 -type d -iname \"tests\" 2>/dev/null)",
+      "Bash(phpunit --version)",
+      "Read(//c/Users/hesha/AppData/Roaming/Composer/vendor/bin/**)",
+      "Read(//c/wamp64/bin/mysql/**)",
+      "Read(//c/wamp64/bin/mariadb/**)",
+      "Read(//c/wamp64/www/wordpress3/**)",
+      "Read(//c/Users/hesha/AppData/Roaming/Composer/vendor/phpunit/phpunit/**)",
+      "Bash(C:/wamp64/bin/php/php8.0.30/php.exe /c/Users/hesha/AppData/Roaming/Composer/vendor/phpunit/phpunit/phpunit --version)",
+      "Bash(C:/wamp64/bin/php/php8.0.30/php.exe /c/Users/hesha/AppData/Roaming/Composer/vendor/phpunit/phpunit/phpunit --bootstrap C:/Users/hesha/AppData/Local/Temp/claude/C--wamp64-www-wordpress3-wp-content-plugins-memberpress-courses-drip-notifications/8fb9c265-e08e-489a-b918-e936d8f75e1f/scratchpad/SmokeTest.php C:/Users/hesha/AppData/Local/Temp/claude/C--wamp64-www-wordpress3-wp-content-plugins-memberpress-courses-drip-notifications/8fb9c265-e08e-489a-b918-e936d8f75e1f/scratchpad/SmokeTest.php)",
+      "Bash(C:/wamp64/bin/php/php8.0.30/php.exe /c/Users/hesha/AppData/Roaming/Composer/vendor/phpunit/phpunit/phpunit C:/Users/hesha/AppData/Local/Temp/claude/C--wamp64-www-wordpress3-wp-content-plugins-memberpress-courses-drip-notifications/8fb9c265-e08e-489a-b918-e936d8f75e1f/scratchpad/SmokeTest.php)",
+      "Bash(C:/wamp64/bin/php/php8.0.30/php.exe /c/Users/hesha/AppData/Roaming/Composer/vendor/phpunit/phpunit/phpunit -c phpunit.xml.dist)",
+      "Bash(C:/wamp64/bin/php/php8.0.30/php.exe /c/Users/hesha/AppData/Roaming/Composer/vendor/phpunit/phpunit/phpunit -c phpunit.xml.dist --testdox)",
+      "Bash(./mysqld.exe --defaults-file=\"C:/wamp64/bin/mysql/mysql8.2.0/my.ini\" --console)",
+      "Bash(echo \"launched mysqld pid-ish: $!\")",
+      "Bash(command -v zip)",
+      "Bash(awk '{print $5, $9}')",
+      "Bash(C:/wamp64/bin/php/php8.0.30/php.exe -r ' *)",
+      "Bash(C:/wamp64/bin/php/php8.0.30/php.exe -r '$z=new ZipArchive\\(\\);$z->open\\($argv[1]\\);$bad=0;for\\($i=0;$i<$z->numFiles;$i++\\){$n=$z->getNameIndex\\($i\\);if\\(strpos\\($n,\"\\\\\\\\\"\\)!==false\\)$bad++;echo \"  \".$n.\"\\\\n\";}echo $bad? \"\\\\nFAIL: $bad backslash entries\\\\n\":\"\\\\nOK: all forward-slash, \".$z->numFiles.\" entries\\\\n\";' C:/wamp64/www/wordpress3/wp-content/plugins/memberpress-courses-drip-notifications-1.0.0.zip)",
+      "Bash(rm -rf C:/mpcs_verify)",
+      "Bash(mkdir -p C:/mpcs_verify)",
+      "Bash(C:/wamp64/bin/php/php8.0.30/php.exe -r '$z=new ZipArchive\\(\\);$z->open\\($argv[1]\\);$z->extractTo\\($argv[2]\\);$z->close\\(\\);echo \"extracted\\\\n\";' C:/wamp64/www/wordpress3/wp-content/plugins/memberpress-courses-drip-notifications-1.0.0.zip C:/mpcs_verify)",
+      "Read(//c//**)",
+      "Bash(grep -rnA25 'events.*=.*lists_table\\\\|CREATE TABLE.*events\\\\|{$mepr_db->events}' app/models/MeprDb.php)",
+      "Bash(grep -rniB2 -A18 \"events\" app/models/MeprDb.php)",
+      "Bash(grep -iA18 'events_table\\\\|$events\\\\|evt_id\\\\|CREATE\\\\|event ')",
+      "Bash(grep -nE \"function |public \\\\$|static\" app/models/MeprEvent.php)"
+    ]
+  }
+}
