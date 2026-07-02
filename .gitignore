@@ -6,6 +6,10 @@ Thumbs.db
 *.swp
 *~
 
+# AI/agent tooling
+.claude/
+.wolf/
+
 # Logs
 *.log
 
